@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Accepts display-types 0.6** (the requirement is `>=0.4.3, <0.7`), so hdmi-hal-async
+  builds alongside piaf 0.8 and concordance 0.4 (with hdmi-hal 0.7.1). It uses none of the
+  display-types types that changed in 0.6.
+
 ### Internal
 
 - **The tests' `pollster` dev-dependency moved from 0.3 to 1.0**; `#[pollster::test]`
