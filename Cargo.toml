@@ -14,7 +14,7 @@ include = ["src/**", "doc/**", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [dependencies]
 hdmi-hal = { version = "0.7", default-features = false }
-display-types = { version = ">=0.4.3, <0.6", default-features = false }
+display-types = { version = ">=0.4.3, <0.7", default-features = false }
 
 [dev-dependencies]
 pollster = { version = "1.0", features = ["macro"] }
