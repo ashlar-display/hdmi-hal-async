@@ -1,6 +1,6 @@
 [package]
 name = "hdmi-hal-async"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 rust-version = "1.85"
 readme = "README.md"
@@ -14,8 +14,8 @@ include = ["src/**", "doc/**", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [dependencies]
 hdmi-hal = { version = "0.7", default-features = false }
-display-types = { version = ">=0.4.3, <0.6", default-features = false }
+display-types = { version = ">=0.4.3, <0.7", default-features = false }
 
 [dev-dependencies]
-pollster = { version = "0.3", features = ["macro"] }
+pollster = { version = "1.0", features = ["macro"] }
 embedded-hal-async = "1.0"
