@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-21
+
 ### Breaking changes
 
 - **Requires hdmi-hal 0.8** (the requirement was `0.7`). The types hdmi-hal-async re-exports
