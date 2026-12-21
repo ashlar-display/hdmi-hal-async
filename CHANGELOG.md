@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-21
+
+### Breaking changes
+
+- **Requires hdmi-hal 0.8** (the requirement was `0.7`). The types hdmi-hal-async re-exports
+  from it are now 0.8's.
+- **Requires display-types 0.8.1** (the requirement was `>=0.4.3, <0.7`), so hdmi-hal-async
+  builds alongside piaf 0.11 and concordance 0.5. The `HdmiForumFrl`, `ColorBitDepth` and
+  `ColorFormat` it re-exports are now display-types 0.8's: a project that names
+  display-types itself moves to 0.8 with it.
+
+### Internal
+
+- Coverage runs the shared steps in `ashlar-display/.github`, and the ratchet commit is signed.
+- Coverage runs in its own `coverage.yml`.
+- Release Tag and Publish use the shared workflows from `ashlar-display/.github`. Release
+  Tag waits for CI and coverage; publish runs `ci.yml` itself on the release tag and refuses
+  a git dependency. Releases verify with `gh attestation verify` as before.
+- **Release Prep calls the shared workflow in `ashlar-display/.github`** (pinned to v1.0.0),
+  which the crates keep in one place. Besides `cargo semver-checks`, it finds breaking changes
+  that the check cannot see: a public dependency whose requirement no longer accepts a release
+  the last one accepted, and a `### Breaking changes` heading under `[Unreleased]`; either one
+  makes the release at least minor. A requested minor bump is no longer refused for a breaking
+  change, and the checkout keeps no git credentials while the crate builds.
+
 ## [0.4.1] - 2026-11-30
 
 ### Changed

@@ -1,6 +1,6 @@
 [package]
 name = "hdmi-hal-async"
-version = "0.4.1"
+version = "0.5.0"
 edition = "2024"
 rust-version = "1.85"
 readme = "README.md"
@@ -13,8 +13,8 @@ categories = ["embedded", "hardware-support", "no-std", "no-std::no-alloc", "asy
 include = ["src/**", "doc/**", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [dependencies]
-hdmi-hal = { version = "0.7", default-features = false }
-display-types = { version = ">=0.4.3, <0.7", default-features = false }
+hdmi-hal = { version = "0.8", default-features = false }
+display-types = { version = "0.8.1", default-features = false }
 
 [dev-dependencies]
 pollster = { version = "1.0", features = ["macro"] }

@@ -1,0 +1,34 @@
+name: Coverage
+
+# A workflow of its own, not a job of ci.yml: it writes (the ratchet PR), and publish.yml
+# calls ci.yml with read access only. Release Tag waits for both.
+
+on:
+  push:
+    branches: [main, develop]
+  # Not main, as in ci.yml.
+  pull_request:
+    branches: [develop]
+
+# Read-only by default; the coverage job widens its own permissions to open its PR.
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # the ratchet branch
+      pull-requests: write # the ratchet PR
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # create-pull-request authenticates with its own token
+
+      # The steps are shared by the crates, in ashlar-display/.github.
+      - uses: ashlar-display/.github/.github/actions/coverage@38b97ad99473ef2ab736e3f250354449cbbe0698 # v1.3.0
