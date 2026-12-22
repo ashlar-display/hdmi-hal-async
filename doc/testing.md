@@ -39,6 +39,17 @@ when line coverage drops below `.coverage-baseline` (with a 0.1 point tolerance)
 opens a PR raising the baseline when a push improves it. See
 [setup.md](setup.md#measuring-coverage) for the commands.
 
+## Mutation testing
+
+Coverage shows which lines the tests run; mutation testing shows whether they would notice
+those lines being wrong. [`cargo-mutants`](https://mutants.rs) makes one small change at a
+time and runs the tests again: a change no test fails on is a missed mutant.
+
+On a pull request CI tests the mutants in the changed lines and fails on a miss. Weekly, and
+by hand, it tests all of them and keeps the misses in one issue labelled `mutants`. A mutant
+that no test can catch is excluded in `.cargo/mutants.toml`, with the reason, and listed in
+`.cargo/mutants-excluded.txt`.
+
 ## Philosophy
 
 - **Test the contract, not an implementation.** A mock records what the trait was asked
