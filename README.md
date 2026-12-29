@@ -140,6 +140,7 @@ flowchart LR
     async["hdmi-hal-async"]
     ca["culvert-async"]
     pa["plumbob-async"]
+    sa["spiritlevel-async"]
     be["async platform backends"]
 
     dt --> hal
@@ -147,6 +148,7 @@ flowchart LR
     hal --> async
     async --> ca
     async --> pa
+    async --> sa
     async --> be
 ```
 

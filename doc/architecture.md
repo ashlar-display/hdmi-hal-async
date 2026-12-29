@@ -413,9 +413,8 @@ would conflict with `SendDelay`'s blanket implementation (E0119), and `hdmi-hal`
 and `Delay` keep the same shape. An implementation that wants to be shared implements the
 traits for a reference to its own type. That is how one test double serves as clock and
 delay when a procedure takes them as separate arguments (`&C` and `&mut D`): it keeps its
-time in a `Cell` (an atomic for `Send` code) and implements `Delay` for `&Double`. Whether
-the procedures take one value or two is settled with their types, in the TMDS bring-up
-prototype.
+time in a `Cell` (an atomic for `Send` code) and implements `Delay` for `&Double`. `spiritlevel-async`'s
+`TmdsLink` takes them so.
 
 **Cancellation.** A dropped delay has done nothing that needs undoing, so a caller may
 race a delay against an event.
@@ -539,6 +538,7 @@ previous owner; see "Verifying releases" in the README.
 |-----------------|--------------------|--------------------------------------------------------------------------------------------------------------------------------|
 | `culvert-async` | `culvert`          | `hdmi_hal_async::scdc::ScdcTransport`                                                                                          |
 | `plumbob-async` | `plumbob`          | `hdmi_hal_async::phy::FrlPhy`; SCDC through its own `ScdcClient` trait, which `culvert-async` implements over `ScdcTransport` |
+| `spiritlevel-async` | `spiritlevel` | `hdmi_hal_async::phy::TmdsPhy`, `time::Delay` and `Clock`; SCDC through its own `TmdsScdc` trait, which `culvert-async`'s client implements behind a feature |
 
 `plumbob-async` has no state machine of its own: it drives plumbob's (`plumbob::lts::run`,
 an `async fn`) with the async SCDC client and PHY, so training yields to the executor
