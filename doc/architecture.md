@@ -473,7 +473,8 @@ direct `display-types` dependency to name it.
 ## Cargo.toml
 
 `hdmi-hal` (for the shared data types) and `display-types` (for `HdmiForumFrl` in the
-`FrlPhy` signature) are the only dependencies. No other dependencies are required; the
+`FrlPhy` signature, and the re-exported `ColorBitDepth` and `ColorFormat`) are the only
+dependencies. No other dependencies are required; the
 dev-dependencies (`pollster` for the tests, `embedded-hal-async` for the `Delay` example in
 the `time` module's documentation) do not reach users. The
 crate must remain `#![no_std]`: dependencies are declared with `default-features = false`,
@@ -541,7 +542,6 @@ previous owner; see "Verifying releases" in the README.
 
 `plumbob-async` has no state machine of its own: it drives plumbob's (`plumbob::lts::run`,
 an `async fn`) with the async SCDC client and PHY, so training yields to the executor
-whenever an SCDC or PHY call does. It names `FrlPhy` from the release that renames
-`HdmiPhy`. The async TMDS bring-up procedures (planned, the async companion of
-`spiritlevel`) are the main users of `TmdsPhy`, `Delay` and `Clock`; the caller that owns
+whenever an SCDC or PHY call does. The async TMDS bring-up procedures (`spiritlevel-async`,
+the async companion of `spiritlevel`) are the main users of `TmdsPhy`, `Delay` and `Clock`; the caller that owns
 the link uses `PhyPower`.

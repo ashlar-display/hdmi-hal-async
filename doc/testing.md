@@ -10,13 +10,16 @@ tested in the backends and in the crates that drive the traits.
 
 ### Unit tests
 
-Unit tests live in a `#[cfg(test)]` module at the end of each file. Async tests run on
+Unit tests live in a `#[cfg(test)]` module at the end of each file, or in `tests.rs` beside
+it. Async tests run on
 `pollster` (`#[pollster::test]`), a minimal executor, so no runtime is needed.
 
 | File | What the tests check |
 |---|---|
-| `src/phy/mod.rs` | A mock `HdmiPhy` records each call: FRL rate, scrambling, FRL output, link training patterns and equalization are applied and can be changed; a `SendHdmiPhy` is usable as an `HdmiPhy`, and its futures are `Send` in generic code; the value types re-exported here are hdmi-hal's, at both paths |
-| `src/scdc/mod.rs` | A mock `ScdcTransport`: writes read back, registers are independent, unwritten registers read zero; `read_block_bytewise` reads consecutive registers, reads nothing for an empty buffer, stops at the first error, wraps past `0xFF`, and works on an unsized transport and through a `SendScdcTransport`; a `SendScdcTransport` is usable as an `ScdcTransport`, and its futures are `Send` in generic code |
+| `src/ddc/tests.rs` | A mock `SendDdcBus` is usable as a `DdcBus`, and its futures are `Send` in generic code; a bus that is not `Send` is shared through references and `Rc`; the vocabulary types are hdmi-hal's |
+| `src/phy/mod.rs` | Mocks of `FrlPhy`, `TmdsPhy` and `PhyPower` record each call: FRL rate, output, link training patterns and equalization; TMDS configuration, scrambling and output; power beside a mode trait. Each trait's `Send` twin is usable as the plain trait, and its futures are `Send` in generic code, also combined with `SendDelay`; the value types re-exported here and `tmds_character_rate_khz` are hdmi-hal's, and the colour types display-types', at both paths |
+| `src/scdc/mod.rs` | A mock `ScdcTransport`: writes read back, registers are independent, unwritten registers read zero; `read_block_bytewise` reads consecutive registers, reads nothing for an empty buffer, stops at the first error, wraps past `0xFF`, and works on an unsized transport and through a `SendScdcTransport`; a `SendScdcTransport` is usable as an `ScdcTransport`, and its futures are `Send` in generic code. The adapters over a `DdcBus`: errors, limits left to the bus, a bus that cannot serve SCDC refused, and the handles they take |
+| `src/time/mod.rs` | `Clock` and an async `Delay` implemented on one type; `SendDelay` is usable as a `Delay`, and its future is `Send` in generic code; `Timestamp` and `Clock` are hdmi-hal's |
 
 ### Doctests
 
