@@ -413,8 +413,9 @@ would conflict with `SendDelay`'s blanket implementation (E0119), and `hdmi-hal`
 and `Delay` keep the same shape. An implementation that wants to be shared implements the
 traits for a reference to its own type. That is how one test double serves as clock and
 delay when a procedure takes them as separate arguments (`&C` and `&mut D`): it keeps its
-time in a `Cell` (an atomic for `Send` code) and implements `Delay` for `&Double`. `spiritlevel-async`'s
-`TmdsLink` takes them so.
+time in a `Cell` (an atomic for `Send` code) and implements `Delay` for `&Double`.
+`spiritlevel-async`'s `TmdsLink` takes both by value (`K: Clock`, `D: Delay`): a double
+implements `Clock` for `&Double` as well, and `&double` is passed for each.
 
 **Cancellation.** A dropped delay has done nothing that needs undoing, so a caller may
 race a delay against an event.
