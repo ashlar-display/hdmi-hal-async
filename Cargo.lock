@@ -34,7 +34,7 @@ dependencies = [
 [[package]]
 name = "hdmi-hal"
 version = "0.8.0"
-source = "git+https://github.com/ashlar-display/hdmi-hal?rev=a3d7a7c52e30b1b1bc8795e936f72d2675aefe38#a3d7a7c52e30b1b1bc8795e936f72d2675aefe38"
+source = "git+https://github.com/ashlar-display/hdmi-hal?rev=f8cc347f3b3e72ccd408fc66749cd21432aac0ca#f8cc347f3b3e72ccd408fc66749cd21432aac0ca"
 dependencies = [
  "display-types",
 ]

@@ -14,8 +14,8 @@ include = ["src/**", "doc/**", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [dependencies]
 # Pinned to the develop of display-types and a commit of hdmi-hal until their next releases;
-# drop `git` and `rev` then.
-hdmi-hal = { version = "0.8", default-features = false, git = "https://github.com/ashlar-display/hdmi-hal", rev = "a3d7a7c52e30b1b1bc8795e936f72d2675aefe38" }
+# then raise each `version` to its release and drop `git` and `rev`.
+hdmi-hal = { version = "0.8", default-features = false, git = "https://github.com/ashlar-display/hdmi-hal", rev = "f8cc347f3b3e72ccd408fc66749cd21432aac0ca" }
 display-types = { version = "0.8.1", default-features = false, git = "https://github.com/ashlar-display/display-types", rev = "8da50e77077de43712ae5cd73bd9186a3487b2f8" }
 
 [dev-dependencies]
