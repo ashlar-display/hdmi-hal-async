@@ -461,7 +461,8 @@ imports.
 
 `ColorBitDepth` and `ColorFormat`, which `TmdsVideo` carries, are re-exported from
 `display-types` under `phy` and at the crate root, as in `hdmi-hal`, so a `TmdsPhy`
-implementation needs no direct `display-types` dependency.
+implementation needs no direct `display-types` dependency. `tmds_character_rate_khz`, which
+gives the rate a `TmdsPhyConfig` must carry, is re-exported beside them, from `hdmi-hal`.
 
 `HdmiForumFrl`, which `FrlPhy::set_frl_rate` takes, is re-exported at the crate root as
 well (`hdmi_hal_async::HdmiForumFrl`, from `hdmi-hal`), so a PHY implementation needs no

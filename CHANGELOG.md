@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking changes
+
+- **The next hdmi-hal and display-types are required**, for now pinned to commits of theirs.
+  The types hdmi-hal-async re-exports are theirs, and `TmdsVideo::character_rate_khz` is
+  removed: call `tmds_character_rate_khz` with the video's `pixel_clock_khz`, `color_format`
+  and `color_depth`.
+
+### Added
+
+- `tmds_character_rate_khz`, re-exported from hdmi-hal at the root and in `phy`.
+
 ### Internal
 
 - Mutation testing (cargo-mutants) runs the shared workflow in `ashlar-display/.github`: on
