@@ -10,6 +10,10 @@ pub use hdmi_hal::phy::{
 /// `hdmi_hal::phy` does) so that implementations need no direct dependency.
 pub use display_types::{ColorBitDepth, ColorFormat};
 
+/// The TMDS character rate that [`TmdsPhyConfig::character_rate_khz`] takes, from a
+/// [`TmdsVideo`]'s clock, format and depth, as `hdmi_hal::phy` re-exports it.
+pub use hdmi_hal::phy::tmds_character_rate_khz;
+
 /// Async FRL control of an HDMI 2.1 transmitter PHY.
 ///
 /// This is the async counterpart to `hdmi_hal::phy::FrlPhy`. The trait contract is
@@ -813,6 +817,18 @@ mod tests {
         let _: crate::ColorBitDepth = depth;
         let format: crate::phy::ColorFormat = display_types::ColorFormat::YCbCr420;
         let _: crate::ColorFormat = format;
+    }
+
+    #[test]
+    fn the_character_rate_is_hdmi_hals_at_both_paths() {
+        let video = VIDEO_4K60;
+        let (clock, format, depth) = (video.pixel_clock_khz, video.color_format, video.color_depth);
+        let rate = Some(CONFIG_4K60.character_rate_khz);
+        assert_eq!(
+            crate::phy::tmds_character_rate_khz(clock, format, depth),
+            rate
+        );
+        assert_eq!(crate::tmds_character_rate_khz(clock, format, depth), rate);
     }
 
     #[test]

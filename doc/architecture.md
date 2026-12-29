@@ -413,9 +413,9 @@ would conflict with `SendDelay`'s blanket implementation (E0119), and `hdmi-hal`
 and `Delay` keep the same shape. An implementation that wants to be shared implements the
 traits for a reference to its own type. That is how one test double serves as clock and
 delay when a procedure takes them as separate arguments (`&C` and `&mut D`): it keeps its
-time in a `Cell` (an atomic for `Send` code) and implements `Delay` for `&Double`. Whether
-the procedures take one value or two is settled with their types, in the TMDS bring-up
-prototype.
+time in a `Cell` (an atomic for `Send` code) and implements `Delay` for `&Double`.
+`spiritlevel-async`'s `TmdsLink` takes both by value (`K: Clock`, `D: Delay`): a double
+implements `Clock` for `&Double` as well, and `&double` is passed for each.
 
 **Cancellation.** A dropped delay has done nothing that needs undoing, so a caller may
 race a delay against an event.
@@ -461,7 +461,8 @@ imports.
 
 `ColorBitDepth` and `ColorFormat`, which `TmdsVideo` carries, are re-exported from
 `display-types` under `phy` and at the crate root, as in `hdmi-hal`, so a `TmdsPhy`
-implementation needs no direct `display-types` dependency.
+implementation needs no direct `display-types` dependency. `tmds_character_rate_khz`, which
+gives the rate a `TmdsPhyConfig` must carry, is re-exported beside them, from `hdmi-hal`.
 
 `HdmiForumFrl`, which `FrlPhy::set_frl_rate` takes, is re-exported at the crate root as
 well (`hdmi_hal_async::HdmiForumFrl`, from `hdmi-hal`), so a PHY implementation needs no
@@ -472,7 +473,8 @@ direct `display-types` dependency to name it.
 ## Cargo.toml
 
 `hdmi-hal` (for the shared data types) and `display-types` (for `HdmiForumFrl` in the
-`FrlPhy` signature) are the only dependencies. No other dependencies are required; the
+`FrlPhy` signature, and the re-exported `ColorBitDepth` and `ColorFormat`) are the only
+dependencies. No other dependencies are required; the
 dev-dependencies (`pollster` for the tests, `embedded-hal-async` for the `Delay` example in
 the `time` module's documentation) do not reach users. The
 crate must remain `#![no_std]`: dependencies are declared with `default-features = false`,
@@ -537,10 +539,10 @@ previous owner; see "Verifying releases" in the README.
 |-----------------|--------------------|--------------------------------------------------------------------------------------------------------------------------------|
 | `culvert-async` | `culvert`          | `hdmi_hal_async::scdc::ScdcTransport`                                                                                          |
 | `plumbob-async` | `plumbob`          | `hdmi_hal_async::phy::FrlPhy`; SCDC through its own `ScdcClient` trait, which `culvert-async` implements over `ScdcTransport` |
+| `spiritlevel-async` | `spiritlevel` | `hdmi_hal_async::phy::TmdsPhy`, `time::Delay` and `Clock`; SCDC through its own `TmdsScdc` trait, which `culvert-async`'s client implements behind a feature |
 
 `plumbob-async` has no state machine of its own: it drives plumbob's (`plumbob::lts::run`,
 an `async fn`) with the async SCDC client and PHY, so training yields to the executor
-whenever an SCDC or PHY call does. It names `FrlPhy` from the release that renames
-`HdmiPhy`. The async TMDS bring-up procedures (planned, the async companion of
-`spiritlevel`) are the main users of `TmdsPhy`, `Delay` and `Clock`; the caller that owns
+whenever an SCDC or PHY call does. The async TMDS bring-up procedures (`spiritlevel-async`,
+the async companion of `spiritlevel`) are the main users of `TmdsPhy`, `Delay` and `Clock`; the caller that owns
 the link uses `PhyPower`.

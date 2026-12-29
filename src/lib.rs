@@ -48,6 +48,10 @@ pub use hdmi_hal::phy::{
 /// so that implementations name the same types this crate does.
 pub use display_types::{ColorBitDepth, ColorFormat};
 
+/// The TMDS character rate `phy::TmdsPhyConfig` takes, from a `phy::TmdsVideo`'s clock,
+/// format and depth; re-exported from `hdmi-hal`.
+pub use hdmi_hal::phy::tmds_character_rate_khz;
+
 /// The FRL rate, as `phy::FrlPhy::set_frl_rate` takes it; re-exported so that implementations
 /// name the same type this crate does.
 pub use hdmi_hal::HdmiForumFrl;

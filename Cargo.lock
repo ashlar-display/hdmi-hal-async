@@ -11,8 +11,7 @@ checksum = "843867be96c8daad0d758b57df9392b6d8d271134fce549de6ce169ff98a92af"
 [[package]]
 name = "display-types"
 version = "0.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8c1395c0573b9aeb501f48de066c86a5a347fd0530813f9086e08d17ecd6f07e"
+source = "git+https://github.com/ashlar-display/display-types?rev=8da50e77077de43712ae5cd73bd9186a3487b2f8#8da50e77077de43712ae5cd73bd9186a3487b2f8"
 dependencies = [
  "bitflags",
 ]
@@ -35,8 +34,7 @@ dependencies = [
 [[package]]
 name = "hdmi-hal"
 version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fe6a7fc479c5c14f8702d8caf273dfb310dc7d51555ad82f20087861774eb0b3"
+source = "git+https://github.com/ashlar-display/hdmi-hal?rev=4bab7d980d8be32c1c30f7135320aacdee4403aa#4bab7d980d8be32c1c30f7135320aacdee4403aa"
 dependencies = [
  "display-types",
 ]

@@ -26,6 +26,8 @@
 //! and the delay (`&mut D`) as separate arguments: the double keeps its time in a `Cell` (or
 //! an atomic, for `Send` code) and implements `Clock` for itself and `Delay` (or
 //! `SendDelay`) for `&Double`, so `&double` and `&mut &double` can be passed at once.
+//! For a procedure that takes both by value (`K: Clock`, `D: Delay`), as spiritlevel-async's
+//! `TmdsLink` does, it implements `Clock` for `&Double` too, and `&double` is passed for each.
 //!
 //! # Over embedded-hal-async
 //!
